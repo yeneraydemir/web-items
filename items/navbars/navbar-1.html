@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Navbar 01 - Klasik Koyu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #120b07;
+      --accent: #e05c1a;
+      --panel: rgba(255, 255, 255, 0.1);
+      --line: rgba(255, 255, 255, 0.2);
+      --text: #ffffff;
+      --muted: rgba(255, 255, 255, 0.7);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); overflow: hidden; }
+    .hero { position: relative; min-height: 100vh; overflow: hidden; isolation: isolate; }
+    .hero-video, .hero-overlay, .hero-shade { position: absolute; inset: 0; }
+    .hero-video { width: 100%; height: 100%; object-fit: cover; z-index: -3; }
+    .hero-overlay { background: linear-gradient(180deg, rgba(42, 17, 6, 0.82) 0%, rgba(83, 31, 7, 0.28) 34%, rgba(19, 10, 5, 0.78) 100%); z-index: -2; }
+    .hero-shade { background: radial-gradient(circle at center, transparent 0%, transparent 36%, rgba(0, 0, 0, 0.6) 100%); z-index: -1; }
+    nav {
+      position: fixed; inset: 0 0 auto 0; height: 72px; z-index: 20; display: flex; align-items: center; gap: 40px;
+      padding: 0 48px; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(224, 92, 26, 0.12);
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--accent); font-family: 'Space Mono', monospace; font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; }
+    .nav-logo img { width: 175px; height: auto; object-fit: contain; background: transparent; padding: 0; }
+    .nav-links { list-style: none; display: flex; align-items: center; gap: 28px; }
+    .nav-links a { color: rgba(224, 92, 26, 0.72); text-decoration: none; font-size: 14px; transition: color 0.2s ease; }
+    .nav-links a.active, .nav-links a:hover { color: var(--accent); }
+    .nav-spacer { flex: 1; }
+    .nav-cta { border: none; background: var(--accent); color: #fff; padding: 11px 20px; cursor: pointer; font: 600 13px 'DM Sans', sans-serif; }
+    .hero-copy {
+      position: relative; z-index: 10; min-height: 100vh; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px;
+      padding: 140px 48px 44px;
+    }
+    .copy-block .eyebrow, .counter, .page-switcher a, .back-link {
+      font-family: 'Space Mono', monospace; text-transform: uppercase; letter-spacing: 0.18em;
+    }
+    .copy-block .eyebrow { display: block; margin-bottom: 18px; font-size: 10px; color: rgba(255, 255, 255, 0.52); }
+    .copy-block h1 { font-size: clamp(44px, 7vw, 88px); line-height: 0.96; font-weight: 300; max-width: 720px; }
+    .copy-block p { margin-top: 18px; max-width: 480px; font-size: 16px; line-height: 1.65; color: var(--muted); }
+    .meta-card { min-width: 260px; padding: 22px 24px; border: 1px solid var(--line); background: var(--panel); backdrop-filter: blur(12px); }
+    .meta-card strong { display: block; margin-bottom: 10px; font-size: 20px; font-weight: 400; }
+    .meta-card span { display: block; font-size: 12px; color: rgba(255,255,255,0.74); margin-bottom: 6px; }
+    .back-link { position: fixed; left: 48px; bottom: 32px; z-index: 20; color: rgba(255, 231, 219, 0.76); text-decoration: none; font-size: 10px; }
+    .counter { position: fixed; top: 92px; right: 48px; z-index: 20; font-size: 10px; color: rgba(255, 231, 219, 0.72); }
+    .page-switcher { position: fixed; right: 48px; bottom: 28px; z-index: 30; display: flex; gap: 12px; }
+    .page-switcher a { min-width: 62px; padding: 12px 16px; border: 1px solid var(--line); background: rgba(224, 92, 26, 0.18); color: var(--text); text-decoration: none; text-align: center; font-size: 10px; backdrop-filter: blur(14px); }
+    @media (max-width: 900px) {
+      body { overflow: auto; }
+      nav { padding: 0 20px; gap: 18px; }
+      .nav-links { display: none; }
+      .nav-logo img { width: 132px; height: auto; }
+      .hero-copy { padding: 120px 20px 110px; flex-direction: column; align-items: flex-start; }
+      .meta-card { width: 100%; min-width: 0; }
+      .back-link { left: 20px; bottom: 28px; }
+      .counter { top: 84px; right: 20px; }
+      .page-switcher { right: 20px; bottom: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <video class="hero-video" autoplay muted loop playsinline>
+      <source src="../../assets/videos/davinci-main-video.mp4" type="video/mp4">
+    </video>
+    <div class="hero-overlay"></div>
+    <div class="hero-shade"></div>
+
+    <nav>
+      <a class="nav-logo" href="#"><img src="../../assets/logos/davinci-logo.png" alt="Davinci logo"></a>
+      <ul class="nav-links">
+        <li><a href="#" class="active">Urunler</a></li>
+        <li><a href="#">Ozellikler</a></li>
+        <li><a href="#">Fiyat</a></li>
+        <li><a href="#">Hakkimizda</a></li>
+        <li><a href="#">Iletisim</a></li>
+      </ul>
+      <div class="nav-spacer"></div>
+      <button class="nav-cta">Basla</button>
+    </nav>
+
+    <div class="counter">01 / 08</div>
+    <a class="back-link" href="index.html">Listeye Don</a>
+
+    <main class="hero-copy">
+      <div class="copy-block">
+        <span class="eyebrow">01 / Klasik Koyu</span>
+        <h1>Net cizgili standart navigasyon.</h1>
+        <p>Koyu zeminli video hero uzerinde beyaz navbar ve turuncu menu aksanlari ile temiz, dengeli bir kurumsal yapi sunar.</p>
+      </div>
+      <aside class="meta-card">
+        <span>Varyant</span>
+        <strong>Davinci Header</strong>
+        <span>Video kaynagi: assets/videos/davinci-main-video.mp4</span>
+        <span>Tam ekran: 100vh / cover</span>
+      </aside>
+    </main>
+
+    <div class="page-switcher">
+      <a href="navbar-8.html">Geri</a>
+      <a href="navbar-2.html">Ileri</a>
+    </div>
+  </div>
+</body>
+</html>

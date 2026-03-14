@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>UI Bileşen Kütüphanesi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --xk9: #0a0a0a;
+      --mr4: #111111;
+      --tp7: #1a1a1a;
+      --qw2: #2a2a2a;
+      --bv5: #3d3d3d;
+      --hn8: #6b6b6b;
+      --lz3: #9e9e9e;
+      --cy1: #d4d4d4;
+      --wf6: #ebebeb;
+      --jp0: #f7f7f7;
+      --ns2: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--xk9);
+      color: var(--ns2);
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+    }
+
+    /* ── TOP BAR ── */
+    .rt5 {
+      border-bottom: 1px solid var(--qw2);
+      padding: 18px 0;
+      position: sticky;
+      top: 0;
+      background: var(--xk9);
+      z-index: 100;
+    }
+
+    .rt5 .vd9 {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--lz3);
+    }
+
+    .rt5 .kg3 {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: var(--hn8);
+    }
+
+    /* ── HERO SECTION ── */
+    .zq8 {
+      padding: 80px 0 60px;
+      border-bottom: 1px solid var(--qw2);
+    }
+
+    .zq8 .nb1 {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--hn8);
+      margin-bottom: 20px;
+    }
+
+    .zq8 .he7 {
+      font-family: 'DM Sans', sans-serif;
+      font-size: clamp(36px, 5vw, 64px);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--ns2);
+      margin-bottom: 16px;
+    }
+
+    .zq8 .he7 span {
+      color: var(--lz3);
+    }
+
+    .zq8 .ds4 {
+      font-size: 15px;
+      font-weight: 300;
+      color: var(--hn8);
+      max-width: 480px;
+      line-height: 1.7;
+    }
+
+    /* ── FILTER BAR ── */
+    .pf2 {
+      padding: 28px 0;
+      border-bottom: 1px solid var(--qw2);
+    }
+
+    .pf2 .lm6 {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--bv5);
+      margin-right: 20px;
+      align-self: center;
+    }
+
+    .aw3 {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .aw3 button {
+      background: transparent;
+      border: 1px solid var(--qw2);
+      color: var(--hn8);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 400;
+      padding: 6px 16px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      letter-spacing: 0.02em;
+    }
+
+    .aw3 button:hover {
+      border-color: var(--lz3);
+      color: var(--cy1);
+    }
+
+    .aw3 button.ux5 {
+      background: var(--ns2);
+      border-color: var(--ns2);
+      color: var(--xk9);
+    }
+
+    /* ── GRID ── */
+    .mv1 {
+      padding: 60px 0 100px;
+    }
+
+    .mv1 .xb9 {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--bv5);
+      margin-bottom: 40px;
+    }
+
+    /* ── CARD ── */
+    .fg4 {
+      background: var(--mr4);
+      border: 1px solid var(--qw2);
+      cursor: pointer;
+      transition: all 0.22s ease;
+      position: relative;
+      overflow: hidden;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .fg4::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, transparent 60%, rgba(255,255,255,0.02));
+      pointer-events: none;
+    }
+
+    .fg4:hover {
+      border-color: var(--hn8);
+      transform: translateY(-3px);
+    }
+
+    .fg4:hover .yt2 {
+      color: var(--ns2);
+    }
+
+    .fg4:hover .sz8 {
+      opacity: 1;
+    }
+
+    /* Card icon/preview area */
+    .rk0 {
+      height: 140px;
+      background: var(--tp7);
+      border-bottom: 1px solid var(--qw2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .rk0 .ic9 {
+      font-size: 32px;
+      opacity: 0.18;
+      user-select: none;
+    }
+
+    /* mini preview decorations */
+    .rk0 .pv_nav {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      gap: 8px;
+    }
+    .pv_bar {
+      height: 8px;
+      background: var(--qw2);
+      border-radius: 1px;
+    }
+    .pv_bar.short { width: 40%; }
+    .pv_bar.mid   { width: 65%; }
+    .pv_bar.full  { width: 100%; }
+    .pv_bar.slim  { height: 5px; }
+    .pv_dot_row   { display: flex; gap: 5px; }
+    .pv_dot       { width: 6px; height: 6px; background: var(--bv5); border-radius: 50%; }
+
+    /* Card body */
+    .ej1 {
+      padding: 22px 24px 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .ej1 .yt2 {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--cy1);
+      margin-bottom: 8px;
+      transition: color 0.18s;
+    }
+
+    .ej1 .qr6 {
+      font-size: 13px;
+      color: var(--bv5);
+      font-weight: 300;
+      line-height: 1.5;
+      flex: 1;
+    }
+
+    .ej1 .sz8 {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--hn8);
+      opacity: 0.6;
+      transition: opacity 0.18s;
+    }
+
+    .ej1 .sz8 .ar7 {
+      display: inline-block;
+      width: 18px;
+      height: 1px;
+      background: var(--hn8);
+    }
+
+    /* count badge */
+    .cn3 {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: var(--qw2);
+      color: var(--lz3);
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      padding: 3px 8px;
+      letter-spacing: 0.1em;
+    }
+
+    /* ── CATEGORY TAG ── */
+    .tg5 {
+      display: inline-block;
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--bv5);
+      border: 1px solid var(--qw2);
+      padding: 3px 8px;
+      margin-bottom: 14px;
+    }
+
+    /* ── DIVIDER LINE ── */
+    .dl0 {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--qw2) 20%, var(--qw2) 80%, transparent);
+      margin: 0;
+    }
+
+    /* Animation */
+    .fg4 {
+      animation: cardIn 0.4s ease both;
+    }
+
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .fg4:nth-child(1) { animation-delay: 0.05s; }
+    .fg4:nth-child(2) { animation-delay: 0.10s; }
+    .fg4:nth-child(3) { animation-delay: 0.15s; }
+    .fg4:nth-child(4) { animation-delay: 0.20s; }
+    .fg4:nth-child(5) { animation-delay: 0.25s; }
+    .fg4:nth-child(6) { animation-delay: 0.30s; }
+    .fg4:nth-child(7) { animation-delay: 0.35s; }
+    .fg4:nth-child(8) { animation-delay: 0.40s; }
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="rt5">
+  <div class="container-fluid px-4">
+    <div class="d-flex justify-content-between align-items-center">
+      <span class="vd9">UI / Bileşen Kütüphanesi</span>
+      <span class="kg3">v1.0 — 2024</span>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="zq8">
+  <div class="container-fluid px-4">
+    <p class="nb1">— Başlangıç</p>
+    <h1 class="he7">
+      Görmek istediğiniz<br>
+      <span>bileşeni seçin.</span>
+    </h1>
+    <p class="ds4">
+      Her kategoride farklı tasarım varyantları sizi bekliyor. Bir bileşen seçin, varyantları inceleyin, tam ekranda önizleyin.
+    </p>
+  </div>
+</section>
+
+<!-- FILTER BAR -->
+<div class="pf2">
+  <div class="container-fluid px-4">
+    <div class="d-flex align-items-center gap-3 flex-wrap">
+      <span class="lm6">Filtrele</span>
+      <div class="aw3">
+        <button class="ux5" onclick="filterCards('all', this)">Tümü</button>
+        <button onclick="filterCards('navigation', this)">Navigasyon</button>
+        <button onclick="filterCards('layout', this)">Düzen</button>
+        <button onclick="filterCards('content', this)">İçerik</button>
+        <button onclick="filterCards('form', this)">Form</button>
+        <button onclick="filterCards('feedback', this)">Geri Bildirim</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GRID -->
+<section class="mv1">
+  <div class="container-fluid px-4">
+    <p class="xb9">— 8 bileşen kategorisi</p>
+
+    <div class="row g-3" id="cardGrid">
+
+      <!-- NAVBAR -->
+      <div class="col-12 col-sm-6 col-lg-4 col-xl-3 card-item" data-category="navigation">
+        <div class="fg4" onclick="goTo('navbar')">
+          <div class="rk0">
+            <div class="pv_nav">
+              <div class="pv_bar full"></div>
+              <div class="d-flex gap-2 mt-1">
+                <div class="pv_bar slim" style="width:15%"></div>
+                <div class="pv_bar slim" style="width:15%"></div>
+                <div class="pv_bar slim" style="width:15%"></div>
+              </div>
+            </div>
+            <span class="cn3">12 varyant</span>
+          </div>
+          <div class="ej1">
+            <span class="tg5">Navigasyon</span>
+            <div class="yt2">Navbar</div>
+            <p class="qr6">Üst gezinti çubukları. Sabit, transparan, mega menü ve minimal versiyonlar.</p>
+            <div class="sz8"><span class="ar7"></span> İncele</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="col-12 col-sm-6 col-lg-4 col-xl-3 card-item" data-category="layout">
+        <div class="fg4" onclick="goTo('footer')">
+          <div class="rk0">
+            <div class="pv_nav" style="justify-content:flex-end">
+              <div class="d-flex gap-2">
+                <div class="pv_bar slim" style="width:20%"></div>
+                <div class="pv_bar slim" style="width:20%"></div>
+                <div class="pv_bar slim" style="width:20%"></div>
+              </div>
+              <div class="pv_bar full"></div>
+              <div class="pv_bar mid"></div>
+            </div>
+            <span class="cn3">8 varyant</span>
+          </div>
+          <div class="ej1">
+            <span class="tg5">Düzen</span>
+            <div class="yt2">Footer</div>
+            <p class="qr6">Sayfa altı bölümleri. Çok kolonlu, minimal ve iletişim odaklı versiyonlar.</p>
+            <div class="sz8"><span class="ar7"></span> İncele</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HERO SECTION -->
+      <div class="col-12 col-sm-6 col-lg-4 col-xl-3 card-item" data-category="layout">
+        <div class="fg4" onclick="goTo('hero')">
+          <div class="rk0">
+            <div class="pv_nav" style="justify-content:center; align-items:center; text-align:center">
+              <div class="pv_bar mid" style="margin:0 auto"></div>
+              <div class="pv_bar short" style="margin:0 auto; margin-top:6px"></div>
+              <div style="display:flex;gap:6px;justify-content:center;margin-top:8px">
+                <div class="pv_bar" style="width:22%;height:18px;background:var(--bv5)"></div>
+                <div class="pv_bar" style="width:22%;height:18px"></div>
+              </div>
+            </div>
+            <span class="cn3">10 varyant</span>
+          </div>
+          <div class="ej1">
+            <span class="tg5">Düzen</span>
+            <div class="yt2">Hero Section</div>
+            <p class="qr6">Açılış bölümleri. Tam ekran, metin odaklı, görsel arka planlı versiyonlar.</p>
+            <div class="sz8"><span class="ar7"></span> İncele</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD -->
+      <div class="col-12 col-sm-6 col-lg-4 col-xl-3 card-item" data-category="content">
+        <div class="fg4" onclick="goTo('card')">
+          <div class="rk0">
+            <div class="pv_nav">
+              <div class="row g-1" style="margin:0">
+                <div class="col-6"><div class="pv_bar" style="height:50px;width:100%;background:var(--qw2)"></div></div>
+                <div class="col-6"><div class="pv_bar" style="height:50px;width:100%;background:var(--qw2)"></div></div>
+              </div>
+            </div>
+            <span class="cn3">15 varyant</span>
+          </div>
+          <div class="ej1">
+            <span class="tg5">İçerik</span>
+            <div class="yt2">Card</div>
+            <p class="qr6">Kart bileşenleri. Ürün, blog, profil ve medya odaklı varyantlar.</p>
+            <div class="sz8"><span class="ar7"></span> İncele</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FORM -->
+      <div class="col-12 col-sm-6 col-lg-4 col-xl-3 card-item" data-category="form">
+        <div class="fg4" onclick="goTo('form')">
+          <div class="rk0">
+            <div class="pv_nav">
+              <div class="pv_bar slim full"></div>
+              <div class="pv_bar" style="height:22px;width:100%;margin-top:4px"></div>
+              <div class="pv_bar slim full" style="margin-top:8px"></div>
+              <div class="pv_bar" style="height:22px;width:100%;margin-top:4px"></div>
+              <div class="pv_bar" style="height:20px;width:40%;margin-top:8px;background:var(--bv5)"></div>
+            </div>
+            <span class="cn3">9 varyant</span>
+          </div>
+          <div class="ej1">
+            <span class="tg5">Form</span>
+            <div class="yt2">Form & Input</div>
+            <p class="qr6">Giriş formları. Login, kayıt, iletişim ve çok adımlı form versiyonları.</p>
+            <div class="sz8"><span class="ar7"></span> İncele</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODAL -->
+      <div class="col-12 col-sm-6 col-lg-4 col-xl-3 card-item" data-category="feedback">
+        <div class="fg4" onclick="goTo('modal')">
+          <div class="rk0">
+            <div style="position:absolute;inset:0;background:rgba(0,0,0,0.5)"></div>
+            <div style="position:absolute;width:60%;background:var(--qw2);padding:10px 12px;display:flex;flex-direction:column;gap:6px">
+              <div class="pv_bar short" style="height:6px"></div>
+              <div class="pv_bar mid slim"></div>
+              <div class="pv_bar slim full"></div>
+              <div style="display:flex;gap:5px;margin-top:4px">
+                <div class="pv_bar" style="height:14px;width:30%;background:var(--bv5)"></div>
+                <div class="pv_bar" style="height:14px;width:30%"></div>
+              </div>
+            </div>
+            <span class="cn3">7 varyant</span>
+          </div>
+          <div class="ej1">
+            <span class="tg5">Geri Bildirim</span>
+            <div class="yt2">Modal & Dialog</div>
+            <p class="qr6">Açılır pencereler. Onay, form içi, bilgilendirme ve tam ekran versiyonlar.</p>
+            <div class="sz8"><span class="ar7"></span> İncele</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIDEBAR -->
+      <div class="col-12 col-sm-6 col-lg-4 col-xl-3 card-item" data-category="navigation">
+        <div class="fg4" onclick="goTo('sidebar')">
+          <div class="rk0">
+            <div style="position:absolute;inset:0;display:flex">
+              <div style="width:35%;border-right:1px solid var(--qw2);padding:10px 8px;display:flex;flex-direction:column;gap:7px">
+                <div class="pv_bar full slim"></div>
+                <div class="pv_bar full slim"></div>
+                <div class="pv_bar full slim" style="background:var(--bv5)"></div>
+                <div class="pv_bar full slim"></div>
+                <div class="pv_bar full slim"></div>
+              </div>
+              <div style="flex:1;padding:10px;display:flex;flex-direction:column;gap:6px">
+                <div class="pv_bar mid slim"></div>
+                <div class="pv_bar full slim"></div>
+                <div class="pv_bar short slim"></div>
+              </div>
+            </div>
+            <span class="cn3">6 varyant</span>
+          </div>
+          <div class="ej1">
+            <span class="tg5">Navigasyon</span>
+            <div class="yt2">Sidebar</div>
+            <p class="qr6">Yan menüler. Daraltılabilir, ikonlu, çok seviyeli ve panel versiyonları.</p>
+            <div class="sz8"><span class="ar7"></span> İncele</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRICING TABLE -->
+      <div class="col-12 col-sm-6 col-lg-4 col-xl-3 card-item" data-category="content">
+        <div class="fg4" onclick="goTo('pricing')">
+          <div class="rk0">
+            <div style="position:absolute;inset:0;display:flex;align-items:flex-end;padding:12px;gap:8px">
+              <div style="flex:1;background:var(--qw2);height:60px;display:flex;flex-direction:column;padding:6px;gap:4px">
+                <div class="pv_bar slim short"></div>
+                <div class="pv_bar slim mid"></div>
+              </div>
+              <div style="flex:1;background:var(--bv5);height:80px;display:flex;flex-direction:column;padding:6px;gap:4px">
+                <div class="pv_bar slim short" style="background:var(--lz3)"></div>
+                <div class="pv_bar slim mid" style="background:var(--lz3)"></div>
+              </div>
+              <div style="flex:1;background:var(--qw2);height:60px;display:flex;flex-direction:column;padding:6px;gap:4px">
+                <div class="pv_bar slim short"></div>
+                <div class="pv_bar slim mid"></div>
+              </div>
+            </div>
+            <span class="cn3">5 varyant</span>
+          </div>
+          <div class="ej1">
+            <span class="tg5">İçerik</span>
+            <div class="yt2">Pricing Table</div>
+            <p class="qr6">Fiyatlandırma tabloları. İkili, üçlü, toggle'lı ve özellik listeli versiyonlar.</p>
+            <div class="sz8"><span class="ar7"></span> İncele</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /row -->
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  function filterCards(category, btn) {
+    // Update active button
+    document.querySelectorAll('.aw3 button').forEach(b => b.classList.remove('ux5'));
+    btn.classList.add('ux5');
+
+    // Filter cards
+    document.querySelectorAll('.card-item').forEach(item => {
+      if (category === 'all' || item.dataset.category === category) {
+        item.style.display = '';
+      } else {
+        item.style.display = 'none';
+      }
+    });
+
+    // Update count
+    const visible = document.querySelectorAll('.card-item:not([style*="display: none"])').length;
+    document.querySelector('.xb9').textContent = `— ${visible} bileşen kategorisi`;
+  }
+
+  function goTo(component) {
+    alert(`"${component}" seçildi.\nBu ekranda farklı varyantlar listelenecek.`);
+  }
+</script>
+</body>
+</html>

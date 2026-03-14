@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Navbar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --orange: #ff5500;
+    --glass-bg: rgba(75, 90, 110, 0.82);
+    --glass-border: rgba(255,255,255,0.12);
+    --text: rgba(255,255,255,0.92);
+    --text-muted: rgba(255,255,255,0.55);
+    --white: #ffffff;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  body {
+    font-family: var(--sans);
+    background: linear-gradient(135deg, #2c3e50 0%, #3d5166 50%, #2c3e50 100%);
+    min-height: 100vh;
+    padding: 24px;
+  }
+
+  /* ══════════════════════════
+     NAVBAR
+  ══════════════════════════ */
+  .navbar {
+    background: var(--glass-bg);
+    backdrop-filter: blur(18px) saturate(1.4);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    border: 1px solid var(--glass-border);
+    border-bottom: none;
+    border-radius: 14px;
+    height: 80px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 0 20px 0 28px;
+    position: relative;
+  }
+
+  /* SOL */
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    list-style: none;
+  }
+
+  .nav-left a {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.18s;
+  }
+
+  .nav-left a:hover { color: var(--text); }
+
+  /* MERKEZ LOGO */
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    text-decoration: none;
+    flex-shrink: 0;
+    padding: 0 28px;
+  }
+
+  .logo-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--orange);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .logo-icon svg {
+    width: 22px;
+    height: 22px;
+    fill: var(--white);
+  }
+
+  .logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+  }
+
+  .logo-text .name {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+
+  .logo-text .tagline {
+    font-size: 9px;
+    font-weight: 400;
+    color: var(--orange);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-top: 2px;
+    white-space: nowrap;
+  }
+
+  /* SAĞ */
+  .nav-right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 28px;
+    list-style: none;
+  }
+
+  .nav-right a {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.18s;
+  }
+
+  .nav-right a:hover { color: var(--text); }
+
+  /* CTA */
+  .nav-cta {
+    background: var(--orange);
+    color: var(--white);
+    border: none;
+    padding: 0 22px;
+    height: 38px;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background 0.18s, transform 0.15s;
+  }
+
+  .nav-cta:hover {
+    background: #e84d00;
+    transform: translateY(-1px);
+  }
+
+  /* ══════════════════════════
+     HAMBURGER
+  ══════════════════════════ */
+  .mob-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 6px;
+    flex-shrink: 0;
+  }
+
+  .mob-toggle span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--text);
+    border-radius: 2px;
+    transition: transform 0.3s, opacity 0.25s;
+    transform-origin: center;
+  }
+
+  .mob-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .mob-toggle.open span:nth-child(2) { opacity: 0; }
+  .mob-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* ══════════════════════════
+     MOBİL DRAWER
+  ══════════════════════════ */
+  .mob-drawer {
+    background: rgba(55, 70, 88, 0.97);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid transparent;
+    border-top: none;
+    border-radius: 0 0 14px 14px;
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.38s cubic-bezier(.4,0,.2,1), border-color 0.2s;
+  }
+
+  .mob-drawer.open {
+    max-height: 400px;
+    border-color: var(--glass-border);
+  }
+
+  .mob-links {
+    list-style: none;
+    padding: 8px 0 12px;
+  }
+
+  .mob-links a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: 13px 24px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    transition: color 0.15s, background 0.15s;
+  }
+
+  .mob-links a:hover { color: var(--white); background: rgba(255,255,255,0.05); }
+
+  .mob-links a .chev { font-size: 13px; color: rgba(255,255,255,0.2); }
+
+  .mob-links .mob-cta-item a {
+    color: var(--orange);
+    font-weight: 600;
+    border-bottom: none;
+  }
+
+  .mob-links .mob-cta-item a:hover { color: #ff7733; background: rgba(255,85,0,0.08); }
+
+  /* ══════════════════════════
+     RESPONSIVE
+  ══════════════════════════ */
+  @media (max-width: 820px) {
+    .nav-left a, .nav-right a { font-size: 12.5px; }
+    .nav-left  { gap: 20px; }
+    .nav-right { gap: 20px; }
+    .nav-logo  { padding: 0 18px; }
+  }
+
+  @media (max-width: 640px) {
+    body { padding: 16px; }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+      border-radius: 12px;
+    }
+
+    .nav-logo {
+      padding: 0;
+      margin-right: auto;
+    }
+
+    .nav-left,
+    .nav-right { display: none; }
+
+    .mob-toggle { display: flex; }
+
+    .mob-drawer { border-radius: 0 0 12px 12px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+
+  <!-- SOL -->
+  <ul class="nav-left">
+    <li><a href="#">Hizmetlerimiz</a></li>
+    <li><a href="#">Projeler</a></li>
+  </ul>
+
+  <!-- MERKEZ LOGO -->
+  <a class="nav-logo" href="#">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+    </div>
+    <div class="logo-text">
+      <span class="name">EnergyConsult</span>
+      <span class="tagline">Enerji Danışmanlığı</span>
+    </div>
+  </a>
+
+  <!-- SAĞ -->
+  <ul class="nav-right">
+    <li><a href="#">Hakkımızda</a></li>
+    <li><a href="#">Sektörler</a></li>
+    <li>
+      <button class="nav-cta">İletişim</button>
+    </li>
+  </ul>
+
+  <!-- HAMBURGER -->
+  <button class="mob-toggle" id="mobToggle" aria-label="Menü">
+    <span></span><span></span><span></span>
+  </button>
+
+</nav>
+
+<!-- MOBİL DRAWER -->
+<div class="mob-drawer" id="mobDrawer">
+  <ul class="mob-links">
+    <li><a href="#">Hizmetlerimiz <span class="chev">›</span></a></li>
+    <li><a href="#">Projeler <span class="chev">›</span></a></li>
+    <li><a href="#">Hakkımızda <span class="chev">›</span></a></li>
+    <li><a href="#">Sektörler <span class="chev">›</span></a></li>
+    <li class="mob-cta-item"><a href="#">İletişim <span class="chev">›</span></a></li>
+  </ul>
+</div>
+
+<script>
+  const toggle = document.getElementById('mobToggle');
+  const drawer = document.getElementById('mobDrawer');
+
+  toggle.addEventListener('click', () => {
+    toggle.classList.toggle('open');
+    drawer.classList.toggle('open');
+  });
+</script>
+</body>
+</html>

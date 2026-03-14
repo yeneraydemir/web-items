@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Navbar 07 - Merkezli Kurumsal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --orange: #e05c1a;
+      --dark: #29140a;
+      --mid: rgba(41, 20, 10, 0.72);
+      --line: rgba(255, 255, 255, 0.2);
+      --white: #fff;
+      --sans: 'DM Sans', sans-serif;
+    }
+
+    html, body { height: 100%; }
+    body {
+      font-family: var(--sans);
+      min-height: 100vh;
+      overflow: hidden;
+      color: var(--white);
+      background: #160d08;
+    }
+
+    .hero { position: relative; min-height: 100vh; overflow: hidden; }
+    .hero video, .overlay, .glow { position: absolute; inset: 0; }
+    .hero video { width: 100%; height: 100%; object-fit: cover; }
+    .overlay { background: linear-gradient(180deg, rgba(52, 20, 7, 0.8) 0%, rgba(88, 32, 7, 0.18) 36%, rgba(18, 10, 5, 0.86) 100%); }
+    .glow { background: radial-gradient(circle at 50% 14%, rgba(224, 92, 26, 0.2), transparent 28%); }
+
+    .shell {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 22px 24px 34px;
+    }
+
+    .navbar {
+      background: rgba(255, 249, 245, 0.94);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      height: 132px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 0 32px;
+      position: relative;
+      backdrop-filter: blur(16px);
+    }
+
+    .nav-left, .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      list-style: none;
+    }
+
+    .nav-right { justify-content: flex-end; }
+
+    .nav-left a, .nav-right a {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--mid);
+      text-decoration: none;
+      padding: 0 18px;
+      height: 132px;
+      display: flex;
+      align-items: center;
+      transition: color 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .nav-left a:hover, .nav-right a:hover { color: var(--orange); }
+    .contact-link { color: var(--orange) !important; font-weight: 700; }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      flex-shrink: 0;
+      padding: 0 24px;
+    }
+
+    .logo-icon img {
+      width: 150px;
+      height: auto;
+      display: block;
+    }
+
+    .mob-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 8px;
+      flex-shrink: 0;
+    }
+
+    .mob-toggle span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--dark);
+      border-radius: 2px;
+      transition: transform 0.3s, opacity 0.25s;
+      transform-origin: center;
+    }
+
+    .mob-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .mob-toggle.open span:nth-child(2) { opacity: 0; }
+    .mob-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .hero-copy {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      gap: 24px;
+      margin-top: auto;
+    }
+
+    .eyebrow, .counter, .page-switcher a, .back-link {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+    }
+
+    .eyebrow {
+      display: block;
+      margin-bottom: 16px;
+      color: rgba(255, 227, 210, 0.7);
+    }
+
+    h1 {
+      font-size: clamp(50px, 7vw, 92px);
+      line-height: 0.94;
+      font-weight: 300;
+      max-width: 760px;
+    }
+
+    p {
+      margin-top: 18px;
+      max-width: 520px;
+      font-size: 16px;
+      line-height: 1.7;
+      color: rgba(255, 240, 232, 0.8);
+    }
+
+    .card {
+      min-width: 280px;
+      padding: 22px 24px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: rgba(224, 92, 26, 0.14);
+      backdrop-filter: blur(14px);
+    }
+
+    .card strong {
+      display: block;
+      margin-bottom: 12px;
+      font-size: 18px;
+    }
+
+    .card span {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .footer-row {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .back-link {
+      color: rgba(255, 231, 219, 0.72);
+      text-decoration: none;
+    }
+
+    .counter { color: rgba(255, 231, 219, 0.72); }
+
+    .page-switcher { display: flex; gap: 12px; }
+
+    .page-switcher a {
+      min-width: 62px;
+      text-decoration: none;
+      text-align: center;
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(0, 0, 0, 0.34);
+    }
+
+    .mob-drawer {
+      background: rgba(255, 249, 245, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      border-radius: 18px;
+      overflow: hidden;
+      max-height: 0;
+      transition: max-height 0.38s cubic-bezier(.4,0,.2,1);
+      margin-top: 12px;
+    }
+
+    .mob-drawer.open { max-height: 600px; }
+    .mob-links { list-style: none; }
+
+    .mob-links a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--dark);
+      text-decoration: none;
+      padding: 15px 24px;
+      border-bottom: 1px solid rgba(41, 20, 10, 0.08);
+      transition: color 0.15s, background 0.15s;
+    }
+
+    .mob-links a:hover { color: var(--orange); background: #fff4ef; }
+    .mob-links a .chev { font-size: 13px; color: rgba(41, 20, 10, 0.18); }
+    .mob-links .mob-contact a { color: var(--orange); font-weight: 700; }
+
+    .mob-logo {
+      display: flex;
+      align-items: center;
+      padding: 18px 24px;
+      border-bottom: 1px solid rgba(41, 20, 10, 0.08);
+    }
+
+    .mob-logo .logo-icon img { width: 150px; height: auto; }
+
+    @media (max-width: 980px) {
+      .nav-left a, .nav-right a { padding: 0 12px; font-size: 11px; }
+      .nav-logo { padding: 0 16px; }
+      .logo-icon img { width: 132px; }
+    }
+
+    @media (max-width: 760px) {
+      body { overflow: auto; }
+      .shell { padding: 18px 16px 20px; }
+      .navbar {
+        grid-template-columns: auto 1fr auto;
+        padding: 0 16px;
+        height: 108px;
+      }
+      .nav-left, .nav-right { display: none; }
+      .nav-logo { justify-content: center; }
+      .nav-logo .logo-icon img, .mob-logo .logo-icon img { width: 120px; }
+      .mob-toggle { display: flex; }
+      .hero-copy { grid-template-columns: 1fr; }
+      .card { min-width: 0; width: 100%; }
+      .footer-row { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <video autoplay muted loop playsinline>
+      <source src="../../assets/videos/davinci-main-video.mp4" type="video/mp4">
+    </video>
+    <div class="overlay"></div>
+    <div class="glow"></div>
+
+    <div class="shell">
+      <div>
+        <nav class="navbar">
+          <ul class="nav-left">
+            <li><a href="#">Cozumler</a></li>
+            <li><a href="#">Surdurulebilirlik</a></li>
+            <li><a href="#">Inovasyon</a></li>
+          </ul>
+
+          <a class="nav-logo" href="#">
+            <span class="logo-icon">
+              <img src="../../assets/logos/davinci-logo.png" alt="Davinci logo">
+            </span>
+          </a>
+
+          <ul class="nav-right">
+            <li><a href="#">Haberler</a></li>
+            <li><a href="#">Yatirimcilar</a></li>
+            <li><a href="#" class="contact-link">Iletisim</a></li>
+          </ul>
+
+          <button class="mob-toggle" id="mobToggle" aria-label="Menu">
+            <span></span><span></span><span></span>
+          </button>
+        </nav>
+
+        <div class="mob-drawer" id="mobDrawer">
+          <div class="mob-logo">
+            <span class="logo-icon">
+              <img src="../../assets/logos/davinci-logo.png" alt="Davinci logo">
+            </span>
+          </div>
+
+          <ul class="mob-links">
+            <li><a href="#">Cozumler <span class="chev">›</span></a></li>
+            <li><a href="#">Surdurulebilirlik <span class="chev">›</span></a></li>
+            <li><a href="#">Inovasyon <span class="chev">›</span></a></li>
+            <li><a href="#">Haberler <span class="chev">›</span></a></li>
+            <li><a href="#">Yatirimcilar <span class="chev">›</span></a></li>
+            <li class="mob-contact"><a href="#">Iletisim <span class="chev">›</span></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <main class="hero-copy">
+        <div>
+          <span class="eyebrow">07 / Merkezli Kurumsal</span>
+          <h1>Genis merkez logo ile dengeli kurumsal navbar.</h1>
+          <p>Bu varyantta logo merkeze buyuk olcekte yerlesiyor, sag ve sol menu bloklari ise simetrik duruyor. Diger navbarlar gibi ayni video arka plan uzerinde calisiyor.</p>
+        </div>
+        <aside class="card">
+          <strong>Centered Corporate</strong>
+          <span>Arka plan: davinci-main-video.mp4</span>
+          <span>Hero yuksekligi: 100vh</span>
+          <span>Gezinme: sag altta ileri / geri</span>
+        </aside>
+      </main>
+
+      <div class="footer-row">
+        <a class="back-link" href="index.html">Listeye Don</a>
+        <div class="counter">07 / 08</div>
+        <div class="page-switcher">
+          <a href="navbar-6.html">Geri</a>
+          <a href="navbar-8.html">Ileri</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const toggle = document.getElementById('mobToggle');
+    const drawer = document.getElementById('mobDrawer');
+
+    toggle.addEventListener('click', () => {
+      toggle.classList.toggle('open');
+      drawer.classList.toggle('open');
+    });
+  </script>
+</body>
+</html>
