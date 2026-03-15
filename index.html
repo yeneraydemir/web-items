@@ -600,6 +600,10 @@
   }
 
   function goTo(component) {
+    if (component === 'navbar') {
+      window.location.href = 'items/navbars/index.html';
+      return;
+    }
     alert(`"${component}" seçildi.\nBu ekranda farklı varyantlar listelenecek.`);
   }
 </script>

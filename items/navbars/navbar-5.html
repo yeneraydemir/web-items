@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Navbar 05 - Fullscreen Menu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #431b0a;
+      --accent: #e05c1a;
+      --line: rgba(255,255,255,0.14);
+      --text: #fff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body { font-family: 'DM Sans', sans-serif; background: #170d08; color: var(--text); overflow: hidden; }
+    .hero { position: relative; min-height: 100vh; overflow: hidden; }
+    .hero video, .veil, .shine { position: absolute; inset: 0; }
+    .hero video { width: 100%; height: 100%; object-fit: cover; }
+    .veil { background: linear-gradient(180deg, rgba(54,22,8,0.72), rgba(84,33,8,0.24) 36%, rgba(24,11,6,0.82)); }
+    .shine { background: radial-gradient(circle at 50% 80%, rgba(224,92,26,0.24), transparent 32%); }
+    .shell { position: relative; z-index: 10; min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between; padding: 22px 24px 34px; }
+    nav, .overlay-nav {
+      height: 92px; display: flex; align-items: center; justify-content: space-between;
+      padding: 0 28px; border-radius: 18px; border: 1px solid var(--line); backdrop-filter: blur(16px);
+    }
+    nav { background: rgba(8,17,31,0.52); }
+    .nav-left, .overlay-left { display: flex; align-items: center; gap: 14px; cursor: pointer; }
+    .menu-label, .eyebrow, .counter, .page-switcher a, .back-link {
+      font-size: 10px; text-transform: uppercase; letter-spacing: 0.18em; font-family: 'DM Sans', sans-serif;
+    }
+    .hb { width: 24px; height: 18px; position: relative; }
+    .hb span { position: absolute; left: 0; right: 0; height: 2px; background: #fff; border-radius: 2px; transition: 0.28s ease; }
+    .hb span:nth-child(1) { top: 0; }
+    .hb span:nth-child(2) { top: 8px; }
+    .hb span:nth-child(3) { bottom: 0; }
+    .hb.open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .hb.open span:nth-child(2) { opacity: 0; }
+    .hb.open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+    .logo-text {
+      position: absolute; left: 50%; transform: translateX(-50%);
+      display:flex; align-items:center; gap:12px;
+    }
+    .logo-text img {
+      width: 170px; height: auto; object-fit: contain; border-radius: 0;
+      background: transparent; padding: 0;
+    }
+    .cta-btn {
+      border: none; background: var(--accent); color: #fff; padding: 11px 24px;
+      border-radius: 999px; cursor: pointer; font: 700 11px 'DM Sans', sans-serif; letter-spacing: 0.16em; text-transform: uppercase;
+    }
+    .hero-copy { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 24px; }
+    .eyebrow { display: block; color: rgba(255,255,255,0.56); margin-bottom: 16px; }
+    h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(64px, 10vw, 150px); letter-spacing: 0.03em; line-height: 0.88; max-width: 760px; }
+    p { margin-top: 18px; max-width: 500px; font-size: 16px; line-height: 1.7; color: rgba(255,255,255,0.74); }
+    .card {
+      min-width: 280px; padding: 22px 24px; border-radius: 18px; border: 1px solid var(--line);
+      background: rgba(224,92,26,0.14); backdrop-filter: blur(14px);
+    }
+    .card strong { display: block; margin-bottom: 12px; font-size: 18px; }
+    .card span { display: block; margin-bottom: 6px; font-size: 12px; color: rgba(255,255,255,0.66); }
+    .footer-row { display: flex; align-items: end; justify-content: space-between; gap: 20px; }
+    .back-link { color: rgba(255,255,255,0.58); text-decoration: none; }
+    .counter { color: rgba(255,255,255,0.52); }
+    .page-switcher { display: flex; gap: 12px; }
+    .page-switcher a {
+      min-width: 62px; text-decoration: none; text-align: center; color: #fff;
+      padding: 12px 16px; border-radius: 14px; border: 1px solid var(--line); background: rgba(0,0,0,0.34);
+    }
+    .fs-overlay {
+      position: fixed; inset: 0; z-index: 30; padding: 22px 24px 34px;
+      background: rgba(49,21,8,0.94); backdrop-filter: blur(22px);
+      opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .fs-overlay.open { opacity: 1; pointer-events: auto; }
+    .overlay-nav { background: rgba(255,255,255,0.04); }
+    .menu-items { display: flex; flex-direction: column; gap: 10px; align-items: center; justify-content: center; flex: 1; }
+    .menu-items a {
+      font-family: 'Bebas Neue', sans-serif; font-size: clamp(56px, 9vw, 112px);
+      letter-spacing: 0.04em; color: rgba(255,255,255,0.22); text-decoration: none; transition: color 0.2s ease, transform 0.2s ease;
+    }
+    .menu-items a:hover { color: #fff; transform: translateX(10px); }
+    .overlay-bottom { display: flex; justify-content: space-between; gap: 20px; color: rgba(255,255,255,0.52); font-size: 12px; }
+    .overlay-bottom a { color: inherit; text-decoration: none; text-transform: uppercase; letter-spacing: 0.14em; font-size: 10px; }
+    @media (max-width: 900px) {
+      body { overflow: auto; }
+      .shell, .fs-overlay { padding: 18px 16px 20px; }
+      nav, .overlay-nav { padding: 0 18px; }
+      .cta-btn { display: none; }
+      .logo-text img { width: 132px; height: auto; }
+      .hero-copy { grid-template-columns: 1fr; }
+      .card { min-width: 0; width: 100%; }
+      .footer-row, .overlay-bottom { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <video autoplay muted loop playsinline>
+      <source src="../../assets/videos/davinci-main-video.mp4" type="video/mp4">
+    </video>
+    <div class="veil"></div>
+    <div class="shine"></div>
+
+    <div class="shell">
+      <nav>
+        <div class="nav-left" id="menuBtn">
+          <div class="hb" id="hb">
+            <span></span><span></span><span></span>
+          </div>
+          <span class="menu-label">Menu</span>
+        </div>
+        <div class="logo-text"><img src="../../assets/logos/davinci-logo.png" alt="Davinci logo"></div>
+        <button class="cta-btn">Iletisim</button>
+      </nav>
+
+      <main class="hero-copy">
+        <div>
+          <span class="eyebrow">05 / Fullscreen Menu</span>
+          <h1>Acilir tam ekran menulu dikkat cekici yapi.</h1>
+          <p>Video hero alani sabit kaliyorken menu tam ekran overlay olarak aciliyor. Bu sayfa ayni video kaynagi ile 100vh calisiyor ve saga alttan onceki sonraki navbarlara geciyor.</p>
+        </div>
+        <aside class="card">
+          <strong>Davinci Overlay</strong>
+          <span>Hero: video + koyu katman</span>
+          <span>Menu: tek tikla tam ekran</span>
+          <span>Navigasyon: sag alt ileri / geri</span>
+        </aside>
+      </main>
+
+      <div class="footer-row">
+        <a class="back-link" href="index.html">Listeye Don</a>
+        <div class="counter">05 / 08</div>
+        <div class="page-switcher">
+          <a href="navbar-4.html">Geri</a>
+          <a href="navbar-6.html">Ileri</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="fs-overlay" id="fsOverlay">
+    <div class="overlay-nav">
+      <div class="overlay-left" id="menuClose">
+        <div class="hb open">
+          <span></span><span></span><span></span>
+        </div>
+        <span class="menu-label">Kapat</span>
+      </div>
+      <div class="logo-text"><img src="../../assets/logos/davinci-logo.png" alt="Davinci logo"></div>
+      <div></div>
+    </div>
+
+    <div class="menu-items">
+      <a href="#">Hakkimizda</a>
+      <a href="#">Projeler</a>
+      <a href="#">Hizmetler</a>
+      <a href="#">Blog</a>
+      <a href="#">Iletisim</a>
+    </div>
+
+    <div class="overlay-bottom">
+      <div>
+        <a href="#">Kvkk</a>
+        <a href="#">Gizlilik</a>
+      </div>
+      <div>
+        <a href="#">Instagram</a>
+        <a href="#">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const menuClose = document.getElementById('menuClose');
+    const fsOverlay = document.getElementById('fsOverlay');
+    const hb = document.getElementById('hb');
+
+    function toggleOverlay(force) {
+      const open = typeof force === 'boolean' ? force : !fsOverlay.classList.contains('open');
+      fsOverlay.classList.toggle('open', open);
+      hb.classList.toggle('open', open);
+      document.body.style.overflow = open ? 'hidden' : '';
+    }
+
+    menuBtn.addEventListener('click', () => toggleOverlay());
+    menuClose.addEventListener('click', () => toggleOverlay(false));
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') toggleOverlay(false);
+    });
+  </script>
+</body>
+</html>

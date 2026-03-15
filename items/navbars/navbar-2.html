@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Navbar 02 - Transparan Hero</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --text: #fff;
+      --accent: #e05c1a;
+      --soft: rgba(255,241,233,0.84);
+      --line: rgba(255,255,255,0.2);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body { font-family: 'DM Sans', sans-serif; color: var(--text); overflow: hidden; background: #1b0f09; }
+    .hero { position: relative; min-height: 100vh; overflow: hidden; }
+    .hero video, .tint, .glow { position: absolute; inset: 0; }
+    .hero video { width: 100%; height: 100%; object-fit: cover; }
+    .tint { background: linear-gradient(180deg, rgba(44,17,5,0.78) 0%, rgba(90,34,8,0.24) 40%, rgba(20,11,6,0.74) 100%); }
+    .glow { background: radial-gradient(circle at 50% 28%, rgba(224, 92, 26, 0.32), transparent 34%); }
+    nav {
+      position: fixed; inset: 0 0 auto 0; z-index: 20;
+      display: flex; align-items: center; height: 94px; padding: 0 52px;
+      background: linear-gradient(180deg, rgba(54,22,8,0.66) 0%, rgba(0,0,0,0) 100%);
+    }
+    .nav-logo, .nav-links a, .nav-cta, .eyebrow, .counter, .page-switcher a, .back-link { letter-spacing: 0.16em; text-transform: uppercase; }
+    .nav-logo {
+      display: flex; align-items: center; gap: 12px;
+      margin-right: auto; color: var(--text); text-decoration: none;
+      font: 13px 'Space Mono', monospace;
+    }
+    .nav-logo img {
+      width: 190px; height: auto; object-fit: contain; border-radius: 0;
+      background: transparent; padding: 0;
+    }
+    .nav-links { display: flex; gap: 34px; list-style: none; }
+    .nav-links a { color: rgba(255,255,255,0.72); text-decoration: none; font-size: 13px; }
+    .nav-links a.active, .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      margin-left: 34px; padding: 11px 22px; border: 1px solid var(--line);
+      background: var(--accent); color: var(--text); cursor: pointer; font: 500 12px 'DM Sans', sans-serif;
+    }
+    .hero-copy {
+      position: relative; z-index: 10; min-height: 100vh;
+      display: grid; align-items: end; grid-template-columns: 1fr auto;
+      gap: 24px; padding: 148px 52px 44px;
+    }
+    .eyebrow, .counter, .page-switcher a, .back-link { font-family: 'Space Mono', monospace; font-size: 10px; }
+    .eyebrow { color: rgba(255,255,255,0.55); display: block; margin-bottom: 14px; }
+    h1 { font-size: clamp(48px, 8vw, 96px); line-height: 0.92; font-weight: 300; max-width: 760px; }
+    p { margin-top: 18px; max-width: 520px; font-size: 16px; line-height: 1.7; color: var(--soft); }
+    .info {
+      min-width: 280px; padding: 22px 24px; border: 1px solid var(--line);
+      background: rgba(224,92,26,0.14); backdrop-filter: blur(16px);
+    }
+    .info strong { display: block; font-size: 18px; margin-bottom: 12px; font-weight: 500; }
+    .info span { display: block; color: rgba(255,255,255,0.68); font-size: 12px; margin-bottom: 6px; }
+    .counter { position: fixed; top: 106px; right: 52px; z-index: 20; color: rgba(255,255,255,0.46); }
+    .back-link { position: fixed; left: 52px; bottom: 32px; z-index: 20; color: rgba(255,255,255,0.52); text-decoration: none; }
+    .page-switcher { position: fixed; right: 52px; bottom: 28px; z-index: 30; display: flex; gap: 12px; }
+    .page-switcher a {
+      min-width: 62px; text-align: center; text-decoration: none; color: var(--text);
+      padding: 12px 16px; border: 1px solid var(--line); background: rgba(224,92,26,0.18); backdrop-filter: blur(12px);
+    }
+    @media (max-width: 900px) {
+      body { overflow: auto; }
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .nav-logo img { width: 140px; height: auto; }
+      .hero-copy { grid-template-columns: 1fr; padding: 132px 20px 110px; }
+      .info { min-width: 0; width: 100%; }
+      .counter { right: 20px; top: 88px; }
+      .back-link { left: 20px; }
+      .page-switcher { right: 20px; bottom: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <video autoplay muted loop playsinline>
+      <source src="../../assets/videos/davinci-main-video.mp4" type="video/mp4">
+    </video>
+    <div class="tint"></div>
+    <div class="glow"></div>
+
+    <nav>
+      <a class="nav-logo" href="#"><img src="../../assets/logos/davinci-logo.png" alt="Davinci logo"></a>
+      <ul class="nav-links">
+        <li><a href="#" class="active">Kesfet</a></li>
+        <li><a href="#">Koleksiyon</a></li>
+        <li><a href="#">Hakkimizda</a></li>
+        <li><a href="#">Iletisim</a></li>
+      </ul>
+      <button class="nav-cta">Giris Yap</button>
+    </nav>
+
+    <div class="counter">02 / 08</div>
+    <a class="back-link" href="index.html">Listeye Don</a>
+
+    <main class="hero-copy">
+      <div>
+        <span class="eyebrow">02 / Transparan Hero</span>
+        <h1>Video ustunde akiskan bir navbar.</h1>
+        <p>Bu varyantta navbar arka plandan ayrilmiyor, hero videonun ustunde hafif gradient ile akiyor. Ana ekran tam yukseklik ve odak videoda kaliyor.</p>
+      </div>
+      <aside class="info">
+        <strong>Davinci Overlay</strong>
+        <span>Arka plan: gercek MP4 video</span>
+        <span>Yukseklik: 100vh</span>
+        <span>Gecis: saga alttan ileri geri</span>
+      </aside>
+    </main>
+
+    <div class="page-switcher">
+      <a href="navbar-1.html">Geri</a>
+      <a href="navbar-3.html">Ileri</a>
+    </div>
+  </section>
+</body>
+</html>

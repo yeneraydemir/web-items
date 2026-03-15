@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Navbar 04 - Kurumsal Kart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --accent: #e05c1a;
+      --line: rgba(255,255,255,0.16);
+      --white: #fff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body { font-family: 'DM Sans', sans-serif; color: #fff; background: #1b0f09; overflow: hidden; }
+    .hero { position: relative; min-height: 100vh; overflow: hidden; }
+    .hero video, .overlay, .flare { position: absolute; inset: 0; }
+    .hero video { width: 100%; height: 100%; object-fit: cover; }
+    .overlay { background: linear-gradient(180deg, rgba(52,21,7,0.78), rgba(91,36,8,0.24) 38%, rgba(23,11,5,0.84)); }
+    .flare { background: radial-gradient(circle at 15% 30%, rgba(224,92,26,0.28), transparent 28%); }
+    .shell { position: relative; z-index: 10; min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between; padding: 22px 24px 36px; }
+    nav {
+      height: 96px; display: flex; align-items: center; justify-content: space-between;
+      padding: 0 24px; border: 1px solid var(--line); border-radius: 18px;
+      background: rgba(255,249,245,0.92); color: #111; backdrop-filter: blur(16px);
+    }
+    .logo { display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; }
+    .logo-icon {
+      width: 180px; height: auto; display: grid; place-items: center;
+      background: transparent; border-radius: 0; overflow: visible; border: none;
+    }
+    .logo-icon img { width: 100%; height: auto; object-fit: contain; padding: 0; }
+    .nav-center { display: flex; gap: 6px; }
+    .nav-center a { padding: 10px 14px; border-radius: 10px; text-decoration: none; color: #111; font-size: 14px; }
+    .nav-center a:hover, .nav-center a.active { background: rgba(224,92,26,0.1); color: var(--accent); }
+    .nav-right { display: flex; align-items: center; gap: 10px; }
+    .hamburger {
+      width: 40px; height: 40px; border: none; background: transparent; cursor: pointer; border-radius: 10px;
+      display: none; position: relative;
+    }
+    .cta-btn {
+      border: none; background: var(--accent); color: #fff; border-radius: 10px;
+      padding: 11px 18px; cursor: pointer; font: 500 14px 'DM Sans', sans-serif;
+    }
+    .hamburger span {
+      position: absolute; left: 9px; right: 9px; height: 2px; background: #111; border-radius: 2px; transition: 0.25s ease;
+    }
+    .hamburger span:nth-child(1) { top: 13px; }
+    .hamburger span:nth-child(2) { top: 19px; }
+    .hamburger span:nth-child(3) { top: 25px; }
+    .hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+    .mobile-menu {
+      position: absolute; top: 112px; left: 24px; right: 24px;
+      display: none; flex-direction: column; gap: 8px; padding: 14px;
+      border-radius: 16px; background: rgba(255,255,255,0.94); color: #111; border: 1px solid rgba(255,255,255,0.35);
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { color: #111; text-decoration: none; padding: 10px 12px; border-radius: 10px; }
+    .mobile-menu a:hover { background: rgba(224,92,26,0.08); }
+    .hero-copy { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 24px; margin-top: auto; }
+    .eyebrow, .counter, .page-switcher a, .back-link { font: 10px 'Space Mono', monospace; letter-spacing: 0.18em; text-transform: uppercase; }
+    .eyebrow { display: block; margin-bottom: 16px; color: rgba(255,255,255,0.58); }
+    h1 { font-size: clamp(48px, 7vw, 90px); line-height: 0.94; font-weight: 300; max-width: 760px; }
+    p { margin-top: 18px; max-width: 520px; font-size: 16px; line-height: 1.7; color: rgba(255,255,255,0.76); }
+    .card {
+      min-width: 280px; padding: 22px 24px; border: 1px solid var(--line);
+      border-radius: 18px; background: rgba(224,92,26,0.14); backdrop-filter: blur(16px);
+    }
+    .card strong { display: block; margin-bottom: 12px; font-size: 18px; }
+    .card span { display: block; margin-bottom: 6px; font-size: 12px; color: rgba(255,255,255,0.68); }
+    .back-link { color: rgba(255,255,255,0.58); text-decoration: none; }
+    .footer-row { display: flex; justify-content: space-between; align-items: end; gap: 20px; }
+    .counter { color: rgba(255,255,255,0.52); }
+    .page-switcher { display: flex; gap: 12px; }
+    .page-switcher a {
+      min-width: 62px; text-align: center; text-decoration: none; color: #fff;
+      padding: 12px 16px; border: 1px solid var(--line); border-radius: 14px; background: rgba(0,0,0,0.34);
+    }
+    @media (max-width: 900px) {
+      body { overflow: auto; }
+      .nav-center, .cta-btn { display: none; }
+      .hamburger { display: block; }
+      .shell { padding: 18px 16px 20px; }
+      nav { padding: 0 16px; }
+      .logo-icon { width: 136px; height: auto; }
+      .mobile-menu { left: 16px; right: 16px; top: 104px; }
+      .hero-copy { grid-template-columns: 1fr; }
+      .card { min-width: 0; width: 100%; }
+      .footer-row { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <video autoplay muted loop playsinline>
+      <source src="../../assets/videos/davinci-main-video.mp4" type="video/mp4">
+    </video>
+    <div class="overlay"></div>
+    <div class="flare"></div>
+
+    <div class="shell">
+      <div>
+        <nav id="navbar">
+          <a class="logo" href="#">
+            <div class="logo-icon"><img src="../../assets/logos/davinci-logo.png" alt="Davinci logo"></div>
+          </a>
+          <div class="nav-center">
+            <a href="#" class="active">Hizmetler</a>
+            <a href="#">Global Erisim</a>
+            <a href="#">Teknoloji Icerikleri</a>
+            <a href="#">Partnerler</a>
+          </div>
+          <div class="nav-right">
+            <button class="cta-btn">Teklif Al</button>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+              <span></span><span></span><span></span>
+            </button>
+          </div>
+        </nav>
+        <div class="mobile-menu" id="mobileMenu">
+          <a href="#">Hizmetler</a>
+          <a href="#">Global Erisim</a>
+          <a href="#">Teknoloji Icerikleri</a>
+          <a href="#">Partnerler</a>
+          <a href="#">Teklif Al</a>
+        </div>
+      </div>
+
+      <main class="hero-copy">
+        <div>
+          <span class="eyebrow">04 / Kurumsal Kart</span>
+          <h1>Cam etkili kart navbar ile daha kurumsal bir hero.</h1>
+          <p>Bu varyantta navbar sayfadan biraz ayrisiyor. Video yine tam ekran oynuyor, menu ise yuzer beyaz kart gibi duruyor. Mobilde hamburger menuyla devam ediyor.</p>
+        </div>
+        <aside class="card">
+          <strong>Floating Corporate</strong>
+          <span>Video: 1920x1080 kaynak / cover</span>
+          <span>Hero alan: 100vh</span>
+          <span>Mobil drawer aktif</span>
+        </aside>
+      </main>
+
+      <div class="footer-row">
+        <a class="back-link" href="index.html">Listeye Don</a>
+        <div class="counter">04 / 08</div>
+        <div class="page-switcher">
+          <a href="navbar-3.html">Geri</a>
+          <a href="navbar-5.html">Ileri</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+    });
+
+    document.addEventListener('click', (event) => {
+      const nav = document.getElementById('navbar');
+      if (!nav.contains(event.target) && !mobileMenu.contains(event.target)) {
+        hamburger.classList.remove('open');
+        mobileMenu.classList.remove('open');
+      }
+    });
+  </script>
+</body>
+</html>
